@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+    <%- include('header') %>
+    <main>
+        <h1><b><%= post.title %></b></h1>
+        <small> Created by <%= post.username %> on <%= post.created_on %> </small>
+        <p><%- post.content %></p>
+        <div>
+            <a href="/posts/edit-post/<%= post.id %>" class="button">Edit</a>
+
+            <form id="delete-action" action="/posts/delete-post/<%= post.id %>" method="POST" style="display:none;">
+                <input type="hidden" name="key" value="value">
+            </form>
+
+            <a href="javascript:void(0)" onclick="document.getElementById('delete-action').submit();" class="button">
+                Delete
+            </a>
+        </div>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

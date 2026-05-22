@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+    <%- include('header') %>
+    <main>
+        <h2>Dashboard</h2>
+        <nav>
+            <a href="/logout" class="button">logout</a>
+            <a href="/create-post" class="button">Create Post</a>
+        </nav>
+    </main>
+    <main>
+        <ul>
+            <% posts.forEach(post => { %>
+                <li>
+                    <a href=posts/<%= post.id %>><%= post.title %> <%= post.created_on %></a> 
+                </li>
+            <% }) %>
+        </ul>
+    </main>
+    <%- include('footer') %>
+</body> 
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+    <%- include('header') %>
+    <main class="container">
+        <form action="/submit-post" method="post">
+            <h2>Creat a New Post</h2>
+
+            <div>
+                <% errors.forEach(err => {%>
+                    <div>
+                        <p class="notice"><%= err %></p>
+                    </div>
+                <%})%>
+            </div>
+
+            <div>
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" autofocus autocomplete="off">
+            </div>
+            
+            <div>
+                <label for="content">Content</label>
+                <textarea type="text" id="content" name="content" required autocomplete="off">
+                </textarea>
+            </div>
+            <button type="submit">Post</button>
+        </form>
+    </main>
+    <%- include('footer') %>
+</body>
+</html>

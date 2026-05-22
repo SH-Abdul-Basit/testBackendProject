@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+    <%- include('header') %>
+    <form action="/register" method="post">
+        <h2>Login</h2>
+        
+        <div>
+            <% errors.forEach(err => {%>
+                <div>
+                    <p class="notice"><%= err %></p>
+                </div>
+            <%})%>
+        </div>
+
+        <div>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autofocus autocomplete="off">
+        </div>
+        
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="off">
+        </div>
+        
+        <!-- <div>
+            <input type="checkbox" id="remember" name="remember">
+            <label for="remember" style="display:inline;">Remember me</label>
+        </div> -->
+        
+        <button type="submit">Sign In</button>
+    </form>
+    <%- include('footer') %>
+</body>
+</html>
